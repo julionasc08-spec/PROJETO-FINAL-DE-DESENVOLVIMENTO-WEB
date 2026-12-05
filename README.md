@@ -1,17 +1,11 @@
 # 🎓 SENTA — Sistema de Escolha, Navegação e Tratamento de Assentos
 
-<div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:123D32,50:176B50,100:23966B&height=220&section=header&text=SENTA&fontSize=75&fontColor=FFFFFF&fontAlignY=38&desc=Conectando pessoas ao conhecimento.&descSize=18&descAlignY=60&descColor=FFFFFF" width="100%" alt="SENTA"/>
-
-<img src="https://readme-typing-svg.demolab.com?font=Poppins&weight=600&size=20&duration=3000&pause=1000&color=23966B&center=true&vCenter=true&width=600&lines=Organize+seu+evento+acad%C3%AAmico;Escolha+seu+lugar+com+facilidade;Tecnologia+a+servi%C3%A7o+da+educa%C3%A7%C3%A3o" alt="Animação SENTA"/>
+![Animação SENTA](https://readme-typing-svg.demolab.com?font=Poppins&weight=600&size=22&duration=3000&pause=1000&color=23966B&center=true&vCenter=true&width=650&lines=Organize+seu+evento+acad%C3%AAmico;Escolha+seu+lugar+com+facilidade;Tecnologia+a+servi%C3%A7o+da+educa%C3%A7%C3%A3o)
 
 ![Status](https://img.shields.io/badge/status-em%20desenvolvimento-23966B?style=for-the-badge&labelColor=123D32)
 ![HTML5](https://img.shields.io/badge/HTML5-176B50?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-23966B?style=for-the-badge&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-65B891?style=for-the-badge&logo=javascript&logoColor=123D32)
-
-</div>
 
 ---
 
@@ -49,44 +43,21 @@ Entre os possíveis contextos de utilização estão:
 
 ## 👥 Equipe de desenvolvimento
 
-<div align="center">
+| Integrante | GitHub | Responsabilidades |
+|---|---|---|
+| **Júlio César** | [@julionasc08-spec](https://github.com/julionasc08-spec) | Administração do GitHub, documentação, planejamento, JavaScript e integração. |
+| **Kalleo Coelho** | [@kalleocoelho05-png](https://github.com/kalleocoelho05-png) | Wireframe, HTML, CSS e funcionalidades complementares. |
+| **Ambos** | — | Revisão, testes, correções e validação. |
 
-<table>
-<tr>
-<td align="center" width="220">
-<a href="https://github.com/julionasc08-spec">
-<img src="https://github.com/julionasc08-spec.png" width="100" alt="Júlio César"/><br/>
-<b>Júlio César</b>
-</a><br/>
-<sub>Planejamento e integração</sub>
-</td>
-<td align="center" width="220">
-<a href="https://github.com/kalleocoelho05-png">
-<img src="https://github.com/kalleocoelho05-png.png" width="100" alt="Kalleo Coelho"/><br/>
-<b>Kalleo Coelho</b>
-</a><br/>
-<sub>Interface e estrutura</sub>
-</td>
-</tr>
-</table>
-
-</div>
-
-| Integrante | Responsabilidades |
-|---|---|
-| **Júlio César** | Administração do GitHub, documentação, planejamento, JavaScript e integração. |
-| **Kalleo Coelho** | Wireframe, HTML, CSS e funcionalidades complementares. |
-| **Ambos** | Revisão, testes, correções e validação. |
-
-**Organização do repositório:** o repositório pertence a Júlio César (`@julionasc08-spec`), que será responsável por sua administração. Kalleo Coelho (`@kalleocoelho05-png`) participará como colaborador.
+**Organização do repositório:** o repositório pertence a Júlio César, responsável por sua administração. Kalleo Coelho participará como colaborador.
 
 ## 💻 Tecnologias utilizadas
 
-<div align="center">
-
-<img src="https://skillicons.dev/icons?i=html,css,js,git,github"/>
-
-</div>
+![HTML5](https://img.shields.io/badge/HTML5-176B50?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-23966B?style=flat-square&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-65B891?style=flat-square&logo=javascript&logoColor=123D32)
+![Git](https://img.shields.io/badge/Git-176B50?style=flat-square&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-123D32?style=flat-square&logo=github&logoColor=white)
 
 - **HTML5:** estruturação da aplicação.
 - **CSS3:** estilização e organização do mapa com Flexbox.
@@ -136,23 +107,13 @@ SENTA/
 
 ## 🌐 Publicação
 
-<div align="center">
+**Aplicação web:** GitHub Pages — Em breve.
 
-**Aplicação web**
-
-[GitHub Pages — Em breve](#)
-
-**Repositório oficial**
-
-[GitHub — Júlio César](https://github.com/julionasc08-spec)
-
-</div>
+**Repositório oficial:** [GitHub — Júlio César](https://github.com/julionasc08-spec)
 
 ---
 
-<div align="center">
-
-### 🌱 Tecnologia, organização e conhecimento.
+## 🌱 Tecnologia, organização e conhecimento.
 
 Desenvolvido por **Júlio César e Kalleo Coelho**.
 
@@ -160,6 +121,4 @@ Desenvolvido por **Júlio César e Kalleo Coelho**.
 
 Campus Maranguape · Desenvolvimento Web I · 2026
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:23966B,50:176B50,100:123D32&height=120&section=footer" width="100%"/>
-
-</div>
+![Rodapé SENTA](https://capsule-render.vercel.app/api?type=waving&color=0:23966B,50:176B50,100:123D32&height=100&section=footer)
