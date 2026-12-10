@@ -1,1 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SENTA — Sistema de Escolha, Navegação e Tratamento de Assentos para eventos acadêmicos do IFCE Campus Maranguape.">
+  <title>SENTA — Sistema de Escolha, Navegação e Tratamento de Assentos</title>
 
+  <!-- Folha de estilos CSS3 pura (sem frameworks ou bibliotecas externas) -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Script JS separado com defer (lógica será implementada posteriormente em script.js) -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- ====================================================================
+       TELA DE ABERTURA ANIMADA (SPLASH SCREEN — 100% CSS3 PURO)
+       Duração total: 3,5 segundos. Ao final, desliza para cima e libera
+       totalmente os cliques na interface principal (pointer-events: none).
+       ==================================================================== -->
+  <div id="splash-screen" aria-hidden="true">
+    <div class="splash-conteudo">
+      <span class="splash-titulo">SENTA</span>
+      <div class="splash-linha"></div>
+      <p class="splash-slogan">Escolha seu lugar com facilidade</p>
+      <div class="splash-progresso-trilha">
+        <div class="splash-progresso-barra"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       CABEÇALHO PRINCIPAL (<header> — RT01)
+       ==================================================================== -->
+  <header class="cabecalho">
+    <div class="cabecalho-container">
+
+      <!-- Bloco Esquerdo: Identidade do sistema -->
+      <div class="cabecalho-marca">
+        <div class="marca-topo">
+          <span class="marca-icone" aria-hidden="true">🎓</span>
+          <h1>SENTA</h1>
+        </div>
+        <p class="marca-subtitulo">Sistema de Escolha, Navegação e Tratamento de Assentos</p>
+        <p class="marca-slogan">Escolha seu lugar com facilidade</p>
+      </div>
+
+      <!-- Bloco Central: Selo institucional do evento -->
+      <div class="cabecalho-evento">
+        <span class="selo-evento">
+          Simpósio de Desenvolvimento Web I · IFCE Campus Maranguape
+        </span>
+      </div>
+
+      <!-- Bloco Direito: Menu de Opções e Temas [RF08] -->
+      <div class="cabecalho-acoes">
+        <button
+          type="button"
+          id="btn-menu-opcoes"
+          class="btn-opcoes"
+          aria-expanded="false"
+          aria-controls="menu-opcoes"
+          aria-haspopup="true"
+        >
+          <span aria-hidden="true">⋮</span> Opções
+        </button>
+
+        <!-- Dropdown de configurações (inicia oculto; JS alterna a classe .oculta) -->
+        <nav id="menu-opcoes" class="menu-dropdown oculta" aria-label="Menu de opções e configurações">
+          <div class="menu-cabecalho">
+            <span class="menu-titulo-secao">Configurações</span>
+          </div>
+
+          <!-- Seletor de Temas [RF08] -->
+          <div class="menu-grupo-temas" role="group" aria-label="Alterar Tema">
+            <span class="menu-rotulo">Alterar Tema</span>
+
+            <button type="button" class="btn-tema ativo" data-tema-opcao="light">
+              <span class="tema-previa tema-previa-light" aria-hidden="true"></span>
+              <span>Claro (Padrão)</span>
+            </button>
+
+            <button type="button" class="btn-tema" data-tema-opcao="luna">
+              <span class="tema-previa tema-previa-luna" aria-hidden="true"></span>
+              <span>Luna</span>
+            </button>
+
+            <button type="button" class="btn-tema" data-tema-opcao="black">
+              <span class="tema-previa tema-previa-black" aria-hidden="true"></span>
+              <span>Escuro (Black)</span>
+            </button>
+          </div>
+
+          <hr class="menu-divisor">
+
+          <!-- Links para modais informativos -->
+          <div class="menu-grupo-links">
+            <button type="button" id="btn-abrir-guia" class="btn-menu-item">
+              Como Usar (Guia)
+            </button>
+            <button type="button" id="btn-abrir-sobre" class="btn-menu-item">
+              Sobre o SENTA (Equipe)
+            </button>
+          </div>
+        </nav>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ====================================================================
+       CONTEÚDO PRINCIPAL (<main> — Layout em duas colunas via Flexbox)
+       ==================================================================== -->
+  <main class="conteudo-principal">
+
+    <!-- ==================================================================
+         COLUNA ESQUERDA: MAPA DE ASSENTOS (<section> — RT01 e RT02)
+         ================================================================== -->
+    <section id="secao-mapa" class="card secao-mapa" aria-labelledby="titulo-mapa">
+      <div class="secao-topo">
+        <h2 id="titulo-mapa">Mapa do Auditório</h2>
+
+        <!-- Barra de indicadores em Flexbox horizontal -->
+        <div id="painel-estatisticas" class="painel-estatisticas" aria-label="Indicadores do auditório">
+          <span id="stat-total" class="stat-item stat-total">40 Lugares</span>
+          <span id="stat-livres" class="stat-item stat-livres">34 Livres</span>
+          <span id="stat-ocupados" class="stat-item stat-ocupados">6 Ocupados</span>
+          <span id="stat-selecionados" class="stat-item stat-selecionados">0 Selecionados</span>
+        </div>
+      </div>
+
+      <!-- Indicador da frente do auditório -->
+      <div class="palco" aria-label="Frente do auditório: palco e tela de apresentação">
+        <span>PALCO / TELA / APRESENTAÇÃO</span>
+      </div>
+
+      <!-- Container com rolagem horizontal segura para telas muito estreitas -->
+      <div class="mapa-wrapper">
+        <!-- Mapa de assentos 100% estruturado com Flexbox (5 fileiras x 8 colunas) [RF01, RF02, RF03] -->
+        <div id="mapa-assentos" class="mapa-assentos" role="group" aria-label="Mapa de assentos de A1 a E8">
+
+          <!-- FILEIRA A (Ocupados iniciais: A4, A5) -->
+          <div class="fileira" role="group" aria-label="Fileira A">
+            <span class="rotulo-fileira" aria-hidden="true">Fileira A</span>
+
+            <div class="bloco-assentos">
+              <button type="button" class="assento disponivel" data-assento="A1" aria-label="Assento A1 - Disponível" aria-pressed="false">A1</button>
+              <button type="button" class="assento disponivel" data-assento="A2" aria-label="Assento A2 - Disponível" aria-pressed="false">A2</button>
+              <button type="button" class="assento disponivel" data-assento="A3" aria-label="Assento A3 - Disponível" aria-pressed="false">A3</button>
+              <button type="button" class="assento ocupado" data-assento="A4" aria-label="Assento A4 - Ocupado" aria-disabled="true">A4</button>
+            </div>
+
+            <div class="corredor" aria-hidden="true"></div>
+
+            <div class="bloco-assentos">
+              <button type="button" class="assento ocupado" data-assento="A5" aria-label="Assento A5 - Ocupado" aria-disabled="true">A5</button>
+              <button type="button" class="assento disponivel" data-assento="A6" aria-label="Assento A6 - Disponível" aria-pressed="false">A6</button>
+              <button type="button" class="assento disponivel" data-assento="A7" aria-label="Assento A7 - Disponível" aria-pressed="false">A7</button>
+              <button type="button" class="assento disponivel" data-assento="A8" aria-label="Assento A8 - Disponível" aria-pressed="false">A8</button>
+            </div>
+          </div>
+
+          <!-- FILEIRA B (Ocupado inicial: B3) -->
+          <div class="fileira" role="group" aria-label="Fileira B">
+            <span class="rotulo-fileira" aria-hidden="true">Fileira B</span>
+
+            <div class="bloco-assentos">
+              <button type="button" class="assento disponivel" data-assento="B1" aria-label="Assento B1 - Disponível" aria-pressed="false">B1</button>
+              <button type="button" class="assento disponivel" data-assento="B2" aria-label="Assento B2 - Disponível" aria-pressed="false">B2</button>
+              <button type="button" class="assento ocupado" data-assento="B3" aria-label="Assento B3 - Ocupado" aria-disabled="true">B3</button>
+              <button type="button" class="assento disponivel" data-assento="B4" aria-label="Assento B4 - Disponível" aria-pressed="false">B4</button>
+            </div>
+
+            <div class="corredor" aria-hidden="true"></div>
+
+            <div class="bloco-assentos">
+              <button type="button" class="assento disponivel" data-assento="B5" aria-label="Assento B5 - Disponível" aria-pressed="false">B5</button>
+              <button type="button" class="assento disponivel" data-assento="B6" aria-label="Assento B6 - Disponível" aria-pressed="false">B6</button>
+              <button type="button" class="assento disponivel" data-assento="B7" aria-label="Assento B7 - Disponível" aria-pressed="false">B7</button>
+              <button type="button" class="assento disponivel" data-assento="B8" aria-label="Assento B8 - Disponível" aria-pressed="false">B8</button>
+            </div>
+          </div>
+
+          <!-- FILEIRA C (Ocupado inicial: C6) -->
+          <div class="fileira" role="group" aria-label="Fileira C">
+            <span class="rotulo-fileira" aria-hidden="true">Fileira C</span>
+
+            <div class="bloco-assentos">
+              <button type="button" class="assento disponivel" data-assento="C1" aria-label="Assento C1 - Disponível" aria-pressed="false">C1</button>
+              <button type="button" class="assento disponivel" data-assento="C2" aria-label="Assento C2 - Disponível" aria-pressed="false">C2</button>
+              <button type="button" class="assento disponivel" data-assento="C3" aria-label="Assento C3 - Disponível" aria-pressed="false">C3</button>
+              <button type="button" class="assento disponivel" data-assento="C4" aria-label="Assento C4 - Disponível" aria-pressed="false">C4</button>
+            </div>
+
+            <div class="corredor" aria-hidden="true"></div>
+
+            <div class="bloco-assentos">
+              <button type="button" class="assento disponivel" data-assento="C5" aria-label="Assento C5 - Disponível" aria-pressed="false">C5</button>
+              <button type="button" class="assento ocupado" data-assento="C6" aria-label="Assento C6 - Ocupado" aria-disabled="true">C6</button>
+              <button type="button" class="assento disponivel" data-assento="C7" aria-label="Assento C7 - Disponível" aria-pressed="false">C7</button>
+              <button type="button" class="assento disponivel" data-assento="C8" aria-label="Assento C8 - Disponível" aria-pressed="false">C8</button>
+            </div>
+          </div>
+
+          <!-- FILEIRA D (Ocupados iniciais: D2, D7) -->
+          <div class="fileira" role="group" aria-label="Fileira D">
+            <span class="rotulo-fileira" aria-hidden="true">Fileira D</span>
+
+            <div class="bloco-assentos">
+              <button type="button" class="assento disponivel" data-assento="D1" aria-label="Assento D1 - Disponível" aria-pressed="false">D1</button>
+              <button type="button" class="assento ocupado" data-assento="D2" aria-label="Assento D2 - Ocupado" aria-disabled="true">D2</button>
+              <button type="button" class="assento disponivel" data-assento="D3" aria-label="Assento D3 - Disponível" aria-pressed="false">D3</button>
+              <button type="button" class="assento disponivel" data-assento="D4" aria-label="Assento D4 - Disponível" aria-pressed="false">D4</button>
+            </div>
+
+            <div class="corredor" aria-hidden="true"></div>
+
+            <div class="bloco-assentos">
+              <button type="button" class="assento disponivel" data-assento="D5" aria-label="Assento D5 - Disponível" aria-pressed="false">D5</button>
+              <button type="button" class="assento disponivel" data-assento="D6" aria-label="Assento D6 - Disponível" aria-pressed="false">D6</button>
+              <button type="button" class="assento ocupado" data-assento="D7" aria-label="Assento D7 - Ocupado" aria-disabled="true">D7</button>
+              <button type="button" class="assento disponivel" data-assento="D8" aria-label="Assento D8 - Disponível" aria-pressed="false">D8</button>
+            </div>
+          </div>
+
+          <!-- FILEIRA E (Todos disponíveis inicialmente) -->
+          <div class="fileira" role="group" aria-label="Fileira E">
+            <span class="rotulo-fileira" aria-hidden="true">Fileira E</span>
+
+            <div class="bloco-assentos">
+              <button type="button" class="assento disponivel" data-assento="E1" aria-label="Assento E1 - Disponível" aria-pressed="false">E1</button>
+              <button type="button" class="assento disponivel" data-assento="E2" aria-label="Assento E2 - Disponível" aria-pressed="false">E2</button>
+              <button type="button" class="assento disponivel" data-assento="E3" aria-label="Assento E3 - Disponível" aria-pressed="false">E3</button>
+              <button type="button" class="assento disponivel" data-assento="E4" aria-label="Assento E4 - Disponível" aria-pressed="false">E4</button>
+            </div>
+
+            <div class="corredor" aria-hidden="true"></div>
+
+            <div class="bloco-assentos">
+              <button type="button" class="assento disponivel" data-assento="E5" aria-label="Assento E5 - Disponível" aria-pressed="false">E5</button>
+              <button type="button" class="assento disponivel" data-assento="E6" aria-label="Assento E6 - Disponível" aria-pressed="false">E6</button>
+              <button type="button" class="assento disponivel" data-assento="E7" aria-label="Assento E7 - Disponível" aria-pressed="false">E7</button>
+              <button type="button" class="assento disponivel" data-assento="E8" aria-label="Assento E8 - Disponível" aria-pressed="false">E8</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Legenda horizontal dos estados dos assentos -->
+      <div class="legenda-assentos" aria-label="Legenda dos estados dos assentos">
+        <div class="legenda-item">
+          <span class="legenda-amostra amostra-disponivel" aria-hidden="true"></span>
+          <span>Disponível (Livre)</span>
+        </div>
+        <div class="legenda-item">
+          <span class="legenda-amostra amostra-selecionado" aria-hidden="true"></span>
+          <span>Selecionado (Sua Escolha)</span>
+        </div>
+        <div class="legenda-item">
+          <span class="legenda-amostra amostra-ocupado" aria-hidden="true">×</span>
+          <span>Ocupado (Bloqueado)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         COLUNA DIREITA: RESUMO DA SELEÇÃO (<aside> — RT01)
+         ================================================================== -->
+    <aside id="painel-resumo" class="card painel-resumo" aria-labelledby="titulo-resumo">
+      <h2 id="titulo-resumo">Resumo da Seleção</h2>
+
+      <!-- Contador de Lugares Selecionados [RF04] -->
+      <div class="resumo-bloco">
+        <span class="resumo-rotulo">Lugares Selecionados</span>
+        <div id="contador-selecionados" class="caixa-contador">
+          0 assento(s) selecionado(s)
+        </div>
+      </div>
+
+      <!-- Lista de Assentos Escolhidos [RF05] -->
+      <div class="resumo-bloco">
+        <span class="resumo-rotulo">Assentos Escolhidos</span>
+        <div id="lista-assentos" class="caixa-lista-assentos">
+          Nenhum assento selecionado no momento.
+        </div>
+      </div>
+
+      <!-- Painel de Mensagens de Feedback [RF07] -->
+      <div class="resumo-bloco">
+        <span class="resumo-rotulo">Painel de Mensagens</span>
+        <div id="painel-mensagens" class="caixa-mensagens" role="status" aria-live="polite">
+          Selecione um ou mais assentos disponíveis no mapa.
+        </div>
+      </div>
+
+      <!-- Botões de Ação [RF09 e RF06] -->
+      <div class="resumo-acoes">
+        <button type="button" id="btn-confirmar" class="btn-primario">
+          ✓ Confirmar Reserva
+        </button>
+
+        <button type="button" id="btn-limpar" class="btn-secundario">
+          Limpar Seleção
+        </button>
+
+        <p class="texto-auxiliar">Desmarca todos os assentos selecionados</p>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- ====================================================================
+       MODAIS EM HTML5 E CSS3 PUROS (Iniciam ocultos com .oculta)
+       ==================================================================== -->
+
+  <!-- 1. Modal de Comprovante de Confirmação [RF10] -->
+  <div
+    id="modal-comprovante"
+    class="modal-overlay oculta"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="titulo-modal-comprovante"
+  >
+    <div class="modal-card">
+      <div class="modal-cabecalho-sucesso">
+        <div class="icone-confirmacao" aria-hidden="true">✓</div>
+        <h2 id="titulo-modal-comprovante">Reserva Confirmada com Sucesso!</h2>
+      </div>
+
+      <!-- Cartão interno de dados do comprovante -->
+      <div id="conteudo-comprovante" class="comprovante-box">
+        <div class="comprovante-linha">
+          <span class="comprovante-rotulo">Evento</span>
+          <strong class="comprovante-valor">Simpósio de Desenvolvimento Web I · IFCE Campus Maranguape</strong>
+        </div>
+        <div class="comprovante-linha">
+          <span class="comprovante-rotulo">Assentos Reservados</span>
+          <span id="comprovante-assentos" class="comprovante-valor destaque-verde">—</span>
+        </div>
+        <div class="comprovante-linha">
+          <span class="comprovante-rotulo">Quantidade</span>
+          <span id="comprovante-quantidade" class="comprovante-valor">0</span>
+        </div>
+        <div class="comprovante-linha">
+          <span class="comprovante-rotulo">Código Simulado</span>
+          <span id="comprovante-codigo" class="comprovante-codigo">#SENTA-2026</span>
+        </div>
+      </div>
+
+      <!--
+        Canvas nativo do HTML5 usado pelo script.js para desenhar o comprovante
+        e exportar a imagem em PNG via canvas.toDataURL('image/png'), sem utilizar
+        nenhuma biblioteca externa (respeitando as restrições técnicas do projeto).
+      -->
+      <canvas id="canvas-comprovante" width="800" height="450" class="oculta"></canvas>
+
+      <div class="modal-acoes">
+        <button type="button" id="btn-baixar-png" class="btn-primario">
+          ↓ Baixar Comprovante (PNG)
+        </button>
+        <button type="button" id="btn-fechar-comprovante" class="btn-link-fechar">
+          Fechar / Nova Reserva
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Modal "Como Usar (Guia)" -->
+  <div
+    id="modal-guia"
+    class="modal-overlay oculta"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="titulo-modal-guia"
+  >
+    <div class="modal-card">
+      <div class="modal-cabecalho">
+        <h2 id="titulo-modal-guia">Como Usar o SENTA</h2>
+      </div>
+
+      <ol class="lista-passos-guia">
+        <li>
+          <strong>Escolha os assentos livres:</strong> clique nos lugares destacados em verde claro no mapa do auditório (assentos em cinza com × já estão ocupados).
+        </li>
+        <li>
+          <strong>Confira o resumo lateral:</strong> acompanhe a quantidade escolhida, os códigos dos assentos e as mensagens de validação no painel à direita.
+        </li>
+        <li>
+          <strong>Confirme e salve seu comprovante:</strong> clique em <em>Confirmar Reserva</em> para visualizar seu comprovante simulado e baixá-lo em formato PNG.
+        </li>
+      </ol>
+
+      <div class="modal-acoes">
+        <button type="button" id="btn-fechar-guia" class="btn-primario">
+          Entendi, fechar guia
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Modal "Sobre o SENTA (Equipe)" -->
+  <div
+    id="modal-sobre"
+    class="modal-overlay oculta"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="titulo-modal-sobre"
+  >
+    <div class="modal-card">
+      <div class="modal-cabecalho">
+        <h2 id="titulo-modal-sobre">Sobre o SENTA</h2>
+      </div>
+
+      <div class="sobre-conteudo">
+        <p>
+          O <strong>SENTA (Sistema de Escolha, Navegação e Tratamento de Assentos)</strong> é uma aplicação web acadêmica criada para simular o gerenciamento e a reserva de lugares em eventos educacionais diretamente no navegador, desenvolvida com HTML5 semântico, CSS3 puro com Flexbox e JavaScript puro.
+        </p>
+
+        <div class="sobre-equipe">
+          <h3>Equipe de Desenvolvimento</h3>
+          <ul>
+            <li><strong>Júlio César</strong> — Administração do GitHub, documentação, planejamento, JavaScript e integração.</li>
+            <li><strong>Kalleo Coelho</strong> — Wireframe, HTML5, CSS3 e funcionalidades complementares.</li>
+          </ul>
+        </div>
+
+        <p class="sobre-instituicao">
+          IFCE Campus Maranguape · Desenvolvimento Web I — 2026
+        </p>
+      </div>
+
+      <div class="modal-acoes">
+        <button type="button" id="btn-fechar-sobre" class="btn-primario">
+          Fechar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       RODAPÉ INSTITUCIONAL (<footer> — RT01)
+       ==================================================================== -->
+  <footer class="rodape">
+    <p>Desenvolvido por: Júlio César & Kalleo Coelho · IFCE Campus Maranguape · Desenvolvimento Web I — 2026</p>
+  </footer>
+
+</body>
+</html>
