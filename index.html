@@ -9,7 +9,7 @@
   <!-- Folha de estilos CSS3 pura (sem frameworks ou bibliotecas externas) -->
   <link rel="stylesheet" href="style.css">
 
-  <!-- Script JS separado com defer (lógica será implementada posteriormente em script.js) -->
+  <!-- Script JS separado com defer (lógica oficial será mantida em script.js) -->
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -53,7 +53,7 @@
         </span>
       </div>
 
-      <!-- Bloco Direito: Menu de Opções e Temas [RF08] -->
+      <!-- Bloco Direito: Menu de Opções, Temas [RF08] e Som [RF11] -->
       <div class="cabecalho-acoes">
         <button
           type="button"
@@ -89,6 +89,22 @@
             <button type="button" class="btn-tema" data-tema-opcao="black">
               <span class="tema-previa tema-previa-black" aria-hidden="true"></span>
               <span>Escuro (Black)</span>
+            </button>
+          </div>
+
+          <hr class="menu-divisor">
+
+          <!-- Controle de Efeitos Sonoros [RF11] -->
+          <div class="menu-grupo-som" role="group" aria-label="Efeitos Sonoros">
+            <span class="menu-rotulo">Efeitos Sonoros</span>
+            <button
+              type="button"
+              id="btn-toggle-som"
+              class="btn-menu-item btn-som ativo"
+              aria-pressed="true"
+            >
+              <span id="icone-som" aria-hidden="true">🔊</span>
+              <span id="texto-som">Som: Ativado</span>
             </button>
           </div>
 
@@ -135,7 +151,12 @@
         <span>PALCO / TELA / APRESENTAÇÃO</span>
       </div>
 
-      <!-- Container com rolagem horizontal segura para telas muito estreitas -->
+      <!-- Dica discreta exibida apenas em telas menores que 768px -->
+      <p class="dica-rolagem-mapa" aria-hidden="true">
+        ↔ Deslize o mapa para o lado para ver todos os assentos
+      </p>
+
+      <!-- Container com rolagem horizontal segura para telas estreitas -->
       <div class="mapa-wrapper">
         <!-- Mapa de assentos 100% estruturado com Flexbox (5 fileiras x 8 colunas) [RF01, RF02, RF03] -->
         <div id="mapa-assentos" class="mapa-assentos" role="group" aria-label="Mapa de assentos de A1 a E8">
@@ -438,6 +459,13 @@
       </div>
     </div>
   </div>
+
+  <!-- ====================================================================
+       RECURSOS DE ÁUDIO NATIVOS (HTML5 <audio> — RF11)
+       ==================================================================== -->
+  <audio id="som-clique" src="audio/clique.mp3" preload="auto"></audio>
+  <audio id="som-alerta" src="audio/alerta.mp3" preload="auto"></audio>
+  <audio id="som-confirmar" src="audio/confirmar.mp3" preload="auto"></audio>
 
   <!-- ====================================================================
        RODAPÉ INSTITUCIONAL (<footer> — RT01)
